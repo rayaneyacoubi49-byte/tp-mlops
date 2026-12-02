@@ -1,5 +1,6 @@
-import json, subprocess, yaml, sys
+﻿import json, subprocess, yaml, sys
 from prefect import flow, task, get_run_logger
+from src.flow_xai import controle as controle_xai
 
 @task(retries=2, retry_delay_seconds=10)
 def rejouer_pipeline():
@@ -30,8 +31,8 @@ def reentrainement():
     rejouer_pipeline()
     mets = lire_metriques()
     valider(mets)
+    controle_xai()
     notifier(mets)
 
 if __name__ == '__main__':
     reentrainement()
-
