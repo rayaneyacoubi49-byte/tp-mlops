@@ -1,0 +1,16 @@
+api/.env
+db.sqlite3
+node_modules/
+.expo/
+dist/
+.dart_tool/
+build/
+__pycache__/
+.env
+.env.*
+!.env.example
+.venv/
+*.pyc
+*.log
+
+app_mobile/AGENTS.md
