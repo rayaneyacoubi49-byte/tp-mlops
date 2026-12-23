@@ -1,0 +1,116 @@
+# TP01 MLOps — ALL COMMANDS
+
+Project folder:
+`C:\Users\SuperElectro\OneDrive\Desktop\tp-mlops`
+
+## 1. Open the project folder
+
+```powershell
+cd C:\Users\SuperElectro\OneDrive\Desktop\tp-mlops
+```
+
+## 2. Activate the virtual environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+## 3. Generate the dataset
+
+```powershell
+python donnees.py
+```
+
+Expected: 5000 transactions, 568 frauds.
+
+## 4. Start MLflow server — TERMINAL 1
+
+```powershell
+mlflow server --host 127.0.0.1 --port 5000 --workers 1 --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts
+```
+
+Open the dashboard:
+
+http://127.0.0.1:5000
+
+**Keep this terminal open.**
+
+## 5. Run all five experiments — TERMINAL 2
+
+```powershell
+.\run_tp1.ps1
+```
+
+Expected F1 scores:
+
+- 100 trees, depth 4: 0.7029
+- 200 trees, depth 8: 0.8016 — BEST MODEL
+- 300 trees, depth 12: 0.7901
+- 500 trees, depth 16: 0.7917
+- 600 trees, depth 24: 0.7917
+
+Expected final message: `TP1 termine`
+
+## 6. Test the production model
+
+```powershell
+@'
+import mlflow
+import pandas as pd
+
+mlflow.set_tracking_uri("http://127.0.0.1:5000")
+model = mlflow.pyfunc.load_model("models:/fraude-tp1@production")
+
+X = pd.DataFrame([{
+    "montant": 8500,
+    "anciennete": 3,
+    "freq_24h": 9,
+    "nuit": 1
+}])
+
+print("Prediction:", model.predict(X))
+'@ | python -
+```
+
+Expected output: `Prediction: [1]`
+
+## 7. Verify DVC
+
+```powershell
+dvc status
+```
+
+```powershell
+Get-Content data/transactions.csv.dvc
+```
+
+## 8. Verify Git commits
+
+```powershell
+git log -2 --oneline
+```
+
+```powershell
+git status
+```
+
+Expected: `nothing to commit, working tree clean`
+
+## 9. Open the MLflow dashboard
+
+http://127.0.0.1:5000
+
+Show:
+- The five experiment runs and F1 scores.
+- The registered model `fraude-tp1`.
+- The `production` alias.
+
+## 10. What to demonstrate to the teacher
+
+1. Dataset generation.
+2. Five training experiments.
+3. MLflow experiment dashboard.
+4. Production model prediction.
+5. DVC dataset metadata.
+6. Git commits and clean working tree.
+7. Automation script execution.

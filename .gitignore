@@ -4,3 +4,16 @@ __pycache__/
 mlflow.db
 mlruns/
 mlartifacts/
+
+# Local secrets and build/runtime artifacts
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+db.sqlite3
+node_modules/
+.expo/
+dist/

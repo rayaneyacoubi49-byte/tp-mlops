@@ -1,0 +1,15 @@
+FLAML AutoML Results
+====================
+Budget: 10 seconds
+Model: XGBoost
+F1: 0.8287
+
+Budget: 60 seconds
+Model: XGBoost
+F1: 0.8359
+
+Budget: 120 seconds
+Model: LightGBM
+F1: 0.8636
+
+Manual reference F1: 0.7407
