@@ -1,0 +1,16 @@
+# Seuls les fichiers du service sont transmis au moteur.
+**
+!requirements.txt
+!api/
+!api/commun.py
+!api/main_securisee.py
+!models/
+!models/model.pkl
+.env*
+.venv
+certs
+tests
+attaques
+**/__pycache__
+api/brouillon.py
+api/main_lent.py

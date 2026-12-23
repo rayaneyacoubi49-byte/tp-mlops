@@ -1,0 +1,68 @@
+{
+  "debut_utc": "2026-12-23T19:01:20.386122+00:00",
+  "systeme": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "versions": {
+    "fastapi": "0.146.0",
+    "uvicorn": "0.54.0",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pandas": "3.0.6",
+    "requests": "2.34.2"
+  },
+  "modele_sha256": "107c9318a2d50c42b1001570717822139c6c9629a763ae2f2ded9b6d8a49054b",
+  "mesures": [
+    {
+      "module": "main",
+      "workers": 1,
+      "url": "http://127.0.0.1:8000/v1/predict",
+      "requetes": 200,
+      "clients": 1,
+      "succes": 200,
+      "taux_pct": 100.0,
+      "duree_s": 29.467059199989308,
+      "debit_req_s": 6.78723990210983,
+      "mediane_ms": 139.43680000375025,
+      "p95_ms": 243.51599998772144
+    },
+    {
+      "module": "main_lent",
+      "workers": 1,
+      "url": "http://127.0.0.1:8001/v1/predict",
+      "requetes": 200,
+      "clients": 1,
+      "succes": 200,
+      "taux_pct": 100.0,
+      "duree_s": 107.33812600001693,
+      "debit_req_s": 1.8632708381732737,
+      "mediane_ms": 528.5478500009049,
+      "p95_ms": 831.8493000115268
+    },
+    {
+      "module": "main",
+      "workers": 1,
+      "url": "http://127.0.0.1:8000/v1/predict",
+      "requetes": 400,
+      "clients": 20,
+      "succes": 400,
+      "taux_pct": 100.0,
+      "duree_s": 49.247139299986884,
+      "debit_req_s": 8.12229919718619,
+      "mediane_ms": 2371.247549977852,
+      "p95_ms": 3104.0446999832056
+    },
+    {
+      "module": "main",
+      "workers": 2,
+      "url": "http://127.0.0.1:8000/v1/predict",
+      "requetes": 400,
+      "clients": 20,
+      "succes": 400,
+      "taux_pct": 100.0,
+      "duree_s": 25.4779401999549,
+      "debit_req_s": 15.699856301598041,
+      "mediane_ms": 1233.5323499864899,
+      "p95_ms": 2021.5644999989308
+    }
+  ]
+}

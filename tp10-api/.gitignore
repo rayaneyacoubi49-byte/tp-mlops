@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+tmp/
